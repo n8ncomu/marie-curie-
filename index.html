@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marie Curie — Pionera de la Ciencia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@100;300;400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --dark: #1a1510;
+      --amber: #c8933a;
+      --gold: #e8c060;
+      --sepia: #8b6914;
+      --muted: #6b5e4a;
+      --bg-dark: #110e09;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+    }
+
+    /* ── GRAIN OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.5;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 60px 80px 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 100;
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 1s 0.3s forwards;
+    }
+
+    .hero-name {
+      font-size: clamp(4rem, 8vw, 7rem);
+      font-weight: 300;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 1s 0.5s forwards;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-dates {
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 300;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 1s 0.7s forwards;
+    }
+
+    .hero-tagline {
+      font-size: 1.25rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--cream);
+      opacity: 0.8;
+      line-height: 1.6;
+      max-width: 420px;
+      border-left: 2px solid var(--amber);
+      padding-left: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 1s 0.9s forwards;
+    }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--bg-dark) 0%, transparent 40%);
+      z-index: 1;
+    }
+
+    .hero-right::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 50%, rgba(200,147,58,0.15) 100%);
+      z-index: 1;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 70% 30%, rgba(200,147,58,0.2) 0%, transparent 60%),
+        radial-gradient(ellipse at 30% 80%, rgba(232,192,96,0.1) 0%, transparent 50%),
+        linear-gradient(160deg, #2a1f0e 0%, #0d0a06 100%);
+    }
+
+    .hero-portrait {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .portrait-frame {
+      width: 380px;
+      height: 500px;
+      position: relative;
+      opacity: 0;
+      animation: fadeIn 1.5s 1s forwards;
+    }
+
+    .portrait-art {
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(ellipse at 50% 35%, rgba(200,147,58,0.3) 0%, transparent 50%),
+        linear-gradient(180deg, #3d2d12 0%, #1a1208 100%);
+      border: 1px solid rgba(200,147,58,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8rem;
+      color: rgba(200,147,58,0.15);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Stylized portrait using CSS art */
+    .portrait-art svg {
+      width: 260px;
+      height: 360px;
+      opacity: 0.85;
+    }
+
+    .portrait-frame::before,
+    .portrait-frame::after {
+      content: '';
+      position: absolute;
+      border: 1px solid rgba(200,147,58,0.4);
+    }
+    .portrait-frame::before {
+      inset: -8px;
+    }
+    .portrait-frame::after {
+      inset: -16px;
+      opacity: 0.3;
+    }
+
+    .portrait-caption {
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 100;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* ── RADIUM GLOW ── */
+    .radium-symbol {
+      position: absolute;
+      top: 50%;
+      right: 80px;
+      transform: translateY(-50%);
+      font-size: 20rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(200,147,58,0.08);
+      pointer-events: none;
+      z-index: 0;
+      line-height: 1;
+    }
+
+    /* ── SCROLL INDICATOR ── */
+    .scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 80px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      color: var(--muted);
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeIn 1s 1.5s forwards;
+    }
+
+    .scroll-line {
+      width: 40px;
+      height: 1px;
+      background: var(--amber);
+      animation: scrollLine 2s 1.5s infinite;
+    }
+
+    @keyframes scrollLine {
+      0%, 100% { transform: scaleX(1); opacity: 1; }
+      50% { transform: scaleX(0.3); opacity: 0.3; }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      right: 0;
+      padding: 30px 50px;
+      display: flex;
+      gap: 2.5rem;
+      z-index: 100;
+      mix-blend-mode: normal;
+    }
+
+    nav a {
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 300;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      color: var(--muted);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    nav a:hover { color: var(--gold); }
+
+    /* ── SECTIONS ── */
+    .section {
+      padding: 120px 80px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 100;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-bottom: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, rgba(200,147,58,0.4), transparent);
+      max-width: 200px;
+    }
+
+    /* ── EARLY LIFE ── */
+    #juventud {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .section-title {
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .body-text {
+      font-size: 1.1rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: rgba(245,240,232,0.75);
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── TIMELINE ── */
+    .timeline {
+      position: relative;
+      padding-left: 30px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--amber), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+      padding-left: 30px;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.6s ease;
+    }
+
+    .timeline-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -4px;
+      top: 6px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 12px rgba(200,147,58,0.6);
+    }
+
+    .timeline-year {
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 100;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      color: var(--amber);
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-text {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(245,240,232,0.8);
+    }
+
+    /* ── DISCOVERIES ── */
+    #descubrimientos {
+      background: linear-gradient(180deg, transparent, rgba(200,147,58,0.03), transparent);
+    }
+
+    .discoveries-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 3rem;
+    }
+
+    .discovery-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(200,147,58,0.15);
+      padding: 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .discovery-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .discovery-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--amber), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .discovery-card:hover { background: rgba(200,147,58,0.05); }
+    .discovery-card:hover::before { opacity: 1; }
+
+    .discovery-element {
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 100;
+      font-size: 4rem;
+      color: rgba(200,147,58,0.2);
+      line-height: 1;
+      margin-bottom: 1rem;
+      letter-spacing: -0.05em;
+    }
+
+    .discovery-name {
+      font-size: 1.6rem;
+      font-weight: 300;
+      margin-bottom: 0.5rem;
+    }
+
+    .discovery-year {
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 100;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: var(--amber);
+      margin-bottom: 1rem;
+    }
+
+    .discovery-desc {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: rgba(245,240,232,0.6);
+      font-weight: 300;
+    }
+
+    /* ── NOBEL ── */
+    #nobel {
+      text-align: center;
+      padding: 160px 80px;
+      position: relative;
+    }
+
+    .nobel-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(200,147,58,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .nobel-number {
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 100;
+      font-size: 12rem;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(200,147,58,0.15);
+      line-height: 1;
+      margin-bottom: -3rem;
+    }
+
+    .nobel-title {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nobel-title em { font-style: italic; color: var(--gold); }
+
+    .nobel-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      max-width: 800px;
+      margin: 3rem auto 0;
+    }
+
+    .nobel-card {
+      background: rgba(200,147,58,0.06);
+      border: 1px solid rgba(200,147,58,0.25);
+      padding: 2.5rem;
+      text-align: left;
+    }
+
+    .nobel-field {
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 100;
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .nobel-year-big {
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .nobel-desc {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: rgba(245,240,232,0.65);
+    }
+
+    /* ── LEGACY QUOTE ── */
+    #legado {
+      padding: 120px 80px;
+    }
+
+    .quote-block {
+      max-width: 900px;
+      margin: 0 auto 6rem;
+      text-align: center;
+    }
+
+    .quote-mark {
+      font-size: 8rem;
+      font-weight: 300;
+      color: rgba(200,147,58,0.2);
+      line-height: 0.5;
+      display: block;
+      font-style: italic;
+    }
+
+    .quote-text {
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--cream);
+      margin: 1rem 0;
+    }
+
+    .quote-attr {
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 100;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-top: 2rem;
+    }
+
+    .legacy-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(200,147,58,0.1);
+    }
+
+    .legacy-stat {
+      background: var(--bg-dark);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .legacy-num {
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .legacy-label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 100;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* ── PERSONAL LIFE ── */
+    .personal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      margin-top: 3rem;
+    }
+
+    .highlight-box {
+      border: 1px solid rgba(200,147,58,0.2);
+      padding: 2.5rem;
+      background: rgba(200,147,58,0.03);
+      position: relative;
+    }
+
+    .highlight-box::before {
+      content: attr(data-year);
+      position: absolute;
+      top: -14px;
+      left: 20px;
+      background: var(--bg-dark);
+      padding: 0 12px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 100;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: var(--amber);
+    }
+
+    .highlight-title {
+      font-size: 1.4rem;
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(200,147,58,0.1);
+      padding: 60px 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-name {
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--muted);
+    }
+
+    .footer-note {
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 100;
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      color: rgba(107,94,74,0.5);
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(200,147,58,0.2), transparent);
+      margin: 0 80px;
+      width: calc(100% - 160px);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      #juventud { grid-template-columns: 1fr; gap: 40px; }
+      .discoveries-grid { grid-template-columns: 1fr 1fr; }
+      .personal-grid { grid-template-columns: 1fr; }
+      .legacy-grid { grid-template-columns: 1fr 1fr; }
+      .section { padding: 80px 40px; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-left { padding: 60px 30px; }
+      .discoveries-grid { grid-template-columns: 1fr; }
+      .nobel-cards { grid-template-columns: 1fr; }
+      .legacy-grid { grid-template-columns: 1fr 1fr; }
+      .section { padding: 60px 24px; }
+      nav { padding: 20px 24px; gap: 1.5rem; }
+      footer { flex-direction: column; gap: 1rem; padding: 40px 24px; }
+      .divider { margin: 0 24px; width: calc(100% - 48px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="#juventud">Vida</a>
+    <a href="#descubrimientos">Ciencia</a>
+    <a href="#nobel">Nobel</a>
+    <a href="#legado">Legado</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Biografía · 1867 — 1934</p>
+      <h1 class="hero-name">
+        Marie<br/>
+        <em>Curie</em>
+      </h1>
+      <p class="hero-dates">Warszawa · 7 de noviembre de 1867</p>
+      <p class="hero-tagline">
+        La primera mujer en ganar un Premio Nobel, y la única persona en la historia en recibirlo en dos ciencias distintas.
+      </p>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-bg"></div>
+      <div class="hero-portrait">
+        <div class="portrait-frame">
+          <div class="portrait-art">
+            <!-- Stylized SVG portrait of Marie Curie -->
+            <svg viewBox="0 0 260 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Background glow -->
+              <ellipse cx="130" cy="160" rx="90" ry="120" fill="url(#glow)" opacity="0.3"/>
+              <!-- Shoulders / body -->
+              <path d="M60 360 Q80 280 100 260 Q130 250 160 260 Q180 280 200 360Z" fill="rgba(100,70,20,0.6)"/>
+              <!-- Neck -->
+              <rect x="115" y="200" width="30" height="65" rx="10" fill="rgba(220,185,130,0.7)"/>
+              <!-- Face -->
+              <ellipse cx="130" cy="160" rx="62" ry="75" fill="rgba(220,185,130,0.8)"/>
+              <!-- Hair top -->
+              <path d="M68 130 Q70 60 130 55 Q190 60 192 130 Q185 85 130 82 Q75 85 68 130Z" fill="rgba(80,50,15,0.9)"/>
+              <!-- Hair sides -->
+              <path d="M68 130 Q60 155 65 180 Q75 140 80 130Z" fill="rgba(80,50,15,0.9)"/>
+              <path d="M192 130 Q200 155 195 180 Q185 140 180 130Z" fill="rgba(80,50,15,0.9)"/>
+              <!-- Bun / chignon -->
+              <ellipse cx="130" cy="65" rx="30" ry="18" fill="rgba(80,50,15,0.8)"/>
+              <!-- Eyes -->
+              <ellipse cx="108" cy="153" rx="10" ry="7" fill="rgba(40,25,10,0.9)"/>
+              <ellipse cx="152" cy="153" rx="10" ry="7" fill="rgba(40,25,10,0.9)"/>
+              <ellipse cx="109" cy="152" rx="4" ry="3.5" fill="rgba(80,55,30,1)"/>
+              <ellipse cx="153" cy="152" rx="4" ry="3.5" fill="rgba(80,55,30,1)"/>
+              <circle cx="110" cy="151" r="1.5" fill="rgba(255,240,200,0.6)"/>
+              <circle cx="154" cy="151" r="1.5" fill="rgba(255,240,200,0.6)"/>
+              <!-- Eyebrows -->
+              <path d="M97 142 Q108 138 119 140" stroke="rgba(60,35,10,0.9)" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M141 140 Q152 138 163 142" stroke="rgba(60,35,10,0.9)" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Nose -->
+              <path d="M128 158 Q123 172 125 178 Q130 181 135 178 Q137 172 132 158" stroke="rgba(180,130,80,0.6)" stroke-width="1.5" fill="none"/>
+              <!-- Mouth -->
+              <path d="M117 190 Q130 197 143 190" stroke="rgba(160,90,60,0.8)" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M117 190 Q130 193 143 190" fill="rgba(160,90,60,0.3)"/>
+              <!-- Collar / blouse -->
+              <path d="M90 255 Q100 240 115 235 Q130 232 145 235 Q160 240 170 255" stroke="rgba(200,170,100,0.5)" stroke-width="1.5" fill="none"/>
+              <!-- Radium glow effect around figure -->
+              <ellipse cx="130" cy="180" rx="70" ry="90" stroke="rgba(200,147,58,0.1)" stroke-width="20" fill="none"/>
+              <defs>
+                <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#c8933a" stop-opacity="0.4"/>
+                  <stop offset="100%" stop-color="#c8933a" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+            </svg>
+          </div>
+          <span class="portrait-caption">Marie Skłodowska-Curie · 1867–1934</span>
+        </div>
+      </div>
+      <div class="radium-symbol">Ra</div>
+    </div>
+
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      Explorar
+    </div>
+  </section>
+
+  <!-- EARLY LIFE -->
+  <div class="divider"></div>
+  <div class="section" id="juventud">
+    <p class="section-label">Origen & Formación</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start;">
+      <div>
+        <h2 class="section-title">Una mente <em>inquieta</em> en una Polonia ocupada</h2>
+        <p class="body-text">
+          Maria Salomea Skłodowska nació el 7 de noviembre de 1867 en Varsovia, entonces bajo dominio del Imperio Ruso. Hija de profesores, creció en una familia que valoraba el conocimiento por encima de todo, aunque la pobreza y las restricciones políticas marcaron su infancia.
+        </p>
+        <p class="body-text">
+          Desde joven destacó por su prodigiosa memoria y su sed de aprender. A pesar de los obstáculos impuestos a las mujeres en la educación, se formó en la clandestina "Universidad Volante" de Varsovia, donde los estudiantes se reunían en secreto desafiando la prohibición rusa.
+        </p>
+        <p class="body-text">
+          En 1891, con 24 años, viajó a París para estudiar en La Sorbona. Vivía en una buhardilla sin calefacción, a veces tan hambrienta que se desmayaba, pero nada podía apagar su determinación. En 1893 se licenció en Física —la primera en su promoción— y al año siguiente obtuvo otro título en Matemáticas.
+        </p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">1867</div>
+          <div class="timeline-text">Nace en Varsovia. Su padre, Władysław, es profesor de matemáticas y física.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1883</div>
+          <div class="timeline-text">Termina sus estudios secundarios con medalla de oro, máxima distinción posible.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1891</div>
+          <div class="timeline-text">Se traslada a París. Se inscribe en la Facultad de Ciencias de La Sorbona bajo el nombre francés "Marie".</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1893</div>
+          <div class="timeline-text">Primera en obtener la Licenciatura en Física. Al año siguiente, segunda licenciatura en Matemáticas.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1895</div>
+          <div class="timeline-text">Se casa con Pierre Curie, físico francés. Inicia una de las grandes colaboraciones científicas de la historia.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1897</div>
+          <div class="timeline-text">Nace su hija Irène. Marie combina maternidad e investigación sin ceder en ninguna de las dos.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISCOVERIES -->
+  <div class="divider"></div>
+  <div class="section" id="descubrimientos" style="padding-top:100px;padding-bottom:100px;">
+    <p class="section-label">Descubrimientos Científicos</p>
+    <h2 class="section-title" style="max-width:700px;">La pionera de la <em>radiactividad</em></h2>
+    <p class="body-text" style="max-width:800px; margin-bottom:0;">
+      Fue Marie quien acuñó el término "radiactividad" para describir la emisión de rayos por ciertos elementos. Sus investigaciones en un cobertizo húmedo y frío de París transformaron para siempre la física y la química modernas.
+    </p>
+    <div class="discoveries-grid">
+      <div class="discovery-card">
+        <div class="discovery-element">Po</div>
+        <h3 class="discovery-name">Polonio</h3>
+        <div class="discovery-year">DESCUBIERTO EN 1898</div>
+        <p class="discovery-desc">Nuevo elemento radiactivo nombrado en honor a su Polonia natal, sometida entonces a la ocupación de tres imperios. Fue el primer elemento descubierto íntegramente por Marie.</p>
+      </div>
+      <div class="discovery-card">
+        <div class="discovery-element">Ra</div>
+        <h3 class="discovery-name">Radio</h3>
+        <div class="discovery-year">DESCUBIERTO EN 1898</div>
+        <p class="discovery-desc">Descubierto junto a Pierre en el mismo año que el polonio. El radio resultó ser casi un millón de veces más radiactivo que el uranio. Su purificación llevó años de agotador trabajo químico.</p>
+      </div>
+      <div class="discovery-card">
+        <div class="discovery-element">☢</div>
+        <h3 class="discovery-name">Radiactividad</h3>
+        <div class="discovery-year">CONCEPTO FORMULADO EN 1898</div>
+        <p class="discovery-desc">Marie demostró que la radiactividad era una propiedad del átomo, no una reacción química entre moléculas. Esta visión revolucionaria abrió la puerta a la física nuclear moderna.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOBEL -->
+  <div class="divider"></div>
+  <div class="section" id="nobel" style="text-align:center; padding:140px 80px; position:relative;">
+    <div class="nobel-bg"></div>
+    <div class="nobel-number">2</div>
+    <h2 class="nobel-title">Dos Premios<br/><em>Nobel</em></h2>
+    <p class="body-text" style="max-width:600px; margin:0 auto 1rem;">
+      Un logro sin precedentes en la historia de la ciencia. Ninguna otra persona ha ganado el Premio Nobel en dos disciplinas científicas diferentes.
+    </p>
+    <div class="nobel-cards">
+      <div class="nobel-card">
+        <div class="nobel-field">Premio Nobel de Física</div>
+        <div class="nobel-year-big">1903</div>
+        <p class="nobel-desc">Compartido con Pierre Curie y Henri Becquerel por sus investigaciones conjuntas sobre la radiación. Marie fue la primera mujer en recibir este galardón.</p>
+      </div>
+      <div class="nobel-card">
+        <div class="nobel-field">Premio Nobel de Química</div>
+        <div class="nobel-year-big">1911</div>
+        <p class="nobel-desc">Concedido en solitario por el descubrimiento del radio y el polonio, y por el aislamiento del radio puro. El segundo Nobel llegó tras la muerte de Pierre.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSONAL LIFE -->
+  <div class="divider"></div>
+  <div class="section" id="vida-personal">
+    <p class="section-label">Vida Personal</p>
+    <h2 class="section-title" style="max-width:600px;">Amor, pérdida y <em>resiliencia</em></h2>
+    <div class="personal-grid">
+      <div>
+        <p class="body-text">
+          Su matrimonio con Pierre Curie fue una unión excepcional: dos mentes igualmente brillantes que se encontraron en el laboratorio y construyeron una vida juntos sobre los cimientos de la ciencia, el respeto y el amor profundo.
+        </p>
+        <p class="body-text">
+          La muerte de Pierre en 1906 —arrollado por un carro de caballos en una calle parisina— fue un golpe devastador del que Marie nunca se recuperó del todo. Tenía 38 años. Decidió continuar sola el trabajo de ambos.
+        </p>
+        <p class="body-text">
+          Su hija Irène Joliot-Curie siguió sus pasos y ganó el Premio Nobel de Química en 1935, un año después de la muerte de Marie. Un legado que se extendía dos generaciones.
+        </p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <div class="highlight-box" data-year="1895">
+          <h3 class="highlight-title">El matrimonio con Pierre</h3>
+          <p class="body-text" style="margin:0;font-size:0.95rem;">Se casaron el 26 de julio de 1895 en una ceremonia civil sencilla. Ambos rechazaron los anillos de boda y usaron el dinero de sus regalos para comprar bicicletas, con las que hicieron su luna de miel.</p>
+        </div>
+        <div class="highlight-box" data-year="1906">
+          <h3 class="highlight-title">La pérdida de Pierre</h3>
+          <p class="body-text" style="margin:0;font-size:0.95rem;">Tras la muerte de Pierre, Marie fue nombrada su sucesora en La Sorbona, convirtiéndose en la primera profesora titular de la institución. Dio su primera clase ante una sala repleta en desbordante ovación.</p>
+        </div>
+        <div class="highlight-box" data-year="1914">
+          <h3 class="highlight-title">Las "Petites Curies"</h3>
+          <p class="body-text" style="margin:0;font-size:0.95rem;">Durante la Primera Guerra Mundial, desarrolló unidades móviles de rayos X —llamadas "petites Curies"— que llevó personalmente al frente. Se estima que ayudó a tratar a más de un millón de soldados.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEGACY -->
+  <div class="divider"></div>
+  <div class="section" id="legado">
+    <p class="section-label">Legado</p>
+    <div class="quote-block">
+      <span class="quote-mark">"</span>
+      <p class="quote-text">En la vida, nada debe temerse, solo debe comprenderse. Ahora es el momento de comprender más para temer menos.</p>
+      <p class="quote-attr">— Marie Curie</p>
+    </div>
+    <div class="legacy-grid">
+      <div class="legacy-stat">
+        <span class="legacy-num">2</span>
+        <span class="legacy-label">Premios Nobel</span>
+      </div>
+      <div class="legacy-stat">
+        <span class="legacy-num">2</span>
+        <span class="legacy-label">Elementos descubiertos</span>
+      </div>
+      <div class="legacy-stat">
+        <span class="legacy-num">+1M</span>
+        <span class="legacy-label">Soldados tratados en WWI</span>
+      </div>
+      <div class="legacy-stat">
+        <span class="legacy-num">1934</span>
+        <span class="legacy-label">Año de su fallecimiento</span>
+      </div>
+    </div>
+    <div style="margin-top:80px; display:grid; grid-template-columns:1fr 1fr; gap:60px;">
+      <div>
+        <h3 style="font-size:1.8rem; font-weight:300; margin-bottom:1.2rem;">Un legado que perduró generaciones</h3>
+        <p class="body-text">
+          Marie Curie falleció el 4 de julio de 1934 de anemia aplásica, causada por la prolongada exposición a la radiación en una época en que sus peligros eran completamente desconocidos. Sus cuadernos de laboratorio siguen siendo tan radiactivos que permanecen guardados en cajas de plomo y solo pueden consultarse con traje de protección.
+        </p>
+        <p class="body-text">
+          En 1995 fue la primera mujer en ser inhumada, por sus propios méritos, en el Panteón de París, el templo laico de los grandes hombres y mujeres de Francia.
+        </p>
+      </div>
+      <div>
+        <h3 style="font-size:1.8rem; font-weight:300; margin-bottom:1.2rem;">Un símbolo que trasciende la ciencia</h3>
+        <p class="body-text">
+          Más allá de sus descubrimientos, Marie Curie representó la posibilidad de que las mujeres pudieran alcanzar los más altos logros intelectuales en un mundo que se los negaba. Su imagen ha inspirado a generaciones de científicas, y su nombre es sinónimo de tenacidad, rigor y pasión por el conocimiento.
+        </p>
+        <p class="body-text">
+          El Instituto Curie de París, fundado por ella, sigue siendo hoy uno de los centros oncológicos más importantes del mundo.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="divider"></div>
+  <footer>
+    <div class="footer-name">Marie Curie · 1867–1934</div>
+    <div class="footer-note">Biografía · Pionera de la Ciencia Moderna</div>
+  </footer>
+
+  <script>
+    // Intersection Observer for animated elements
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, entry.target.dataset.delay || 0);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.timeline-item').forEach((el, i) => {
+      el.dataset.delay = i * 100;
+      observer.observe(el);
+    });
+
+    document.querySelectorAll('.discovery-card').forEach((el, i) => {
+      el.dataset.delay = i * 150;
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
